@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aqqrue - Meher Kaur</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #09090B;
+  --surface: #18181B;
+  --border: #27272A;
+  --blue: #4EC9E0;
+  --yellow: #C8B49A;
+  --grad: linear-gradient(135deg, #4EC9E0, #C8B49A);
+  --text: #FAFAFA;
+  --text-sec: #A8A09A;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cursor {
+  position: fixed; pointer-events: none; z-index: 9998;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--blue);
+  transform: translate(-50%, -50%);
+  transition: width 0.18s ease, height 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+}
+#cursor.expand { width: 22px; height: 22px; background: rgba(78,201,224,0.3); }
+
+/* LAYOUT */
+.split {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* DIVIDER */
+.divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--border);
+  z-index: 10;
+  transform: translateX(-50%);
+}
+
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1px;
+  height: 120px;
+  background: var(--grad);
+  box-shadow: 0 0 18px rgba(78,201,224,0.5);
+  border-radius: 1px;
+}
+
+/* PANELS */
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 72px;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.4s ease;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.panel-left::before {
+  background: radial-gradient(ellipse at 60% 50%, rgba(78,201,224,0.07) 0%, transparent 70%);
+}
+
+.panel-right::before {
+  background: radial-gradient(ellipse at 40% 50%, rgba(200,180,154,0.07) 0%, transparent 70%);
+}
+
+.panel:hover::before { opacity: 1; }
+
+/* TAG */
+.panel-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0.45;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: opacity 0.3s;
+}
+
+.panel:hover .panel-tag { opacity: 0.75; }
+
+/* HEADING */
+.panel-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3.5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  text-align: center;
+  max-width: 420px;
+  margin-bottom: 24px;
+  transition: color 0.3s;
+}
+
+.panel-left .panel-heading span {
+  background: linear-gradient(135deg, #4EC9E0, #7dd4e8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.panel-right .panel-heading span {
+  background: linear-gradient(135deg, #C8B49A, #ddd0be);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* SUB */
+.panel-sub {
+  font-size: 15px;
+  color: var(--text-sec);
+  text-align: center;
+  max-width: 320px;
+  line-height: 1.7;
+  margin-bottom: 44px;
+  transition: color 0.3s;
+}
+
+.panel:hover .panel-sub { color: #c4bcb6; }
+
+/* CTA ARROW */
+.panel-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.panel:hover .panel-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.panel-left .panel-cta { color: var(--blue); }
+.panel-right .panel-cta { color: var(--yellow); }
+
+.arrow {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+.panel:hover .arrow { transform: translateX(4px); }
+
+.panel-left .arrow { background: rgba(78,201,224,0.15); }
+.panel-right .arrow { background: rgba(200,180,154,0.15); }
+
+/* BACKGROUND ORBS */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  filter: blur(80px);
+}
+
+.panel:hover .orb { opacity: 1; }
+
+.panel-left .orb {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(78,201,224,0.06) 0%, transparent 70%);
+  bottom: -200px; right: -150px;
+}
+
+.panel-right .orb {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(200,180,154,0.06) 0%, transparent 70%);
+  top: -200px; left: -150px;
+}
+
+/* CORNER LABEL */
+.corner-label {
+  position: absolute;
+  bottom: 32px;
+  font-size: 11px;
+  color: var(--text-sec);
+  opacity: 0.3;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+.panel-left .corner-label { right: 32px; }
+.panel-right .corner-label { left: 32px; }
+.panel:hover .corner-label { opacity: 0.6; }
+
+/* TOP BADGE */
+.top-badge {
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-badge .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow: 0 0 8px rgba(78,201,224,0.6);
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- top logo -->
+<div class="top-badge">
+  <div class="dot"></div>
+  Aqqrue
+</div>
+
+<div class="split">
+
+  <!-- LEFT: Why I'm the candidate -->
+  <a class="panel panel-left" href="about-meher.html">
+    <div class="orb"></div>
+    <p class="panel-tag">The Person</p>
+    <h2 class="panel-heading">Why I am the most <span>suitable candidate</span></h2>
+    <p class="panel-sub">My background, skills, and the reason I believe I belong on this team.</p>
+    <div class="panel-cta">
+      Meet Meher
+      <div class="arrow">&#8599;</div>
+    </div>
+    <span class="corner-label">about-meher.html</span>
+  </a>
+
+  <!-- CENTRE DIVIDER -->
+  <div class="divider"></div>
+
+  <!-- RIGHT: What I did to understand the company -->
+  <a class="panel panel-right" href="index.html">
+    <div class="orb"></div>
+    <p class="panel-tag">The Work</p>
+    <h2 class="panel-heading">What I did to <span>understand you</span></h2>
+    <p class="panel-sub">A fully built product website I created to show I genuinely get what Aqqrue does.</p>
+    <div class="panel-cta">
+      See the website
+      <div class="arrow">&#8599;</div>
+    </div>
+    <span class="corner-label">index.html</span>
+  </a>
+
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+});
+</script>
+</body>
+</html>
